@@ -1925,10 +1925,15 @@ img { display: block; max-width: 100%; }
 .about-lead { font-size: clamp(26px, 2.6vw, 38px); font-weight: 500; line-height: 1.3; letter-spacing: -.025em; color: var(--ink); max-width: 30ch; }
 .about-copy > p { font-size: 17px; line-height: 1.8; color: var(--ink-2); max-width: 64ch; }
 .about-copy b { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 62%, color-mix(in srgb, var(--orange) 22%, transparent) 62%); padding: 0 1px; }
+.about-sub { margin-top: 10px; font-family: var(--display); font-size: clamp(19px, 1.6vw, 23px); font-weight: 600; letter-spacing: -.015em; color: var(--ink); display: flex; align-items: center; gap: 12px; }
+.about-sub::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--orange); }
+.about-philo { margin-top: 6px; padding: 18px 22px; border-left: 3px solid var(--orange); border-radius: 0 14px 14px 0; background: color-mix(in srgb, var(--orange) 7%, var(--card)); font-size: 18px; line-height: 1.6; font-weight: 500; color: var(--ink); max-width: 64ch; }
+.about-philo span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
 .about-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
 .about-actions .btn { padding: 16px 30px; }
 .about-ghost { border: 1px solid var(--line); color: var(--ink-2); background: transparent; }
 .about-ghost:hover { border-color: var(--ink-3); color: var(--ink); }
+@media (min-width: 901px) { .about { align-items: start; } .about-photo { position: sticky; top: 110px; } }
 @media (max-width: 900px) { .about { grid-template-columns: minmax(0, 1fr); } .about-photo { max-width: 420px; width: 100%; } }
 
 /* Back to top: floating round button with a scroll progress ring */
@@ -2019,10 +2024,13 @@ img { display: block; max-width: 100%; }
       </div>
       <div class="about-copy">
         <span class="label about-eyebrow rv">About me</span>
-        <h2 id="aboutTitle" class="about-lead rv">I design products, dashboards and systems that turn complex workflows and dense data into clear, confident decisions.</h2>
-        <p class="rv">With over <b>15 years of experience</b>, my work spans <b>UX research</b>, <b>user flows and wireframes</b>, <b>high fidelity prototyping</b> and <b>design systems</b>. Today much of my focus is on <b>data visualisation</b>, turning dense enterprise data into dashboards people can actually act on.</p>
-        <p class="rv">At <b>Nice Software Solutions</b>, I work as a <b>Senior Consultant, UI/UX Designer and Data Visualizer</b>, crafting <b>Power BI</b> and <b>MicroStrategy</b> dashboards and executive reporting. That work lifted client engagement by <b>30%</b> and turned <b>3 client POCs</b> into full projects. Before that, at <b>MasterSoft ERP</b>, I <b>led a team of 12 designers</b> across <b>60+ clients</b> and grew user engagement by <b>60%</b>. Earlier roles at Com1, delaPlex, Perficient, Micropro and Trust Systems took me through web portals, healthcare apps, e-commerce and banking.</p>
-        <p class="rv">I hold a <b>Postgraduate Program in UX Design</b> from <b>Texas McCombs School of Business</b>, and I do my best work alongside product managers, engineers and QA, from first research to developer handoff.</p>
+        <h2 id="aboutTitle" class="about-lead rv">Designing at the intersection of human experience, technology and artificial intelligence.</h2>
+        <p class="rv">With over <b>15 years of professional experience</b>, I bring together <b>UX strategy</b>, <b>digital product design</b> and <b>design leadership</b> to transform complex challenges into intuitive, scalable and meaningful digital experiences.</p>
+        <p class="rv">Currently, at <b>Nice Software Solutions</b>, I work as a <b>Senior Consultant</b> specializing in UI/UX Design and Data Visualization, crafting enterprise applications, executive reporting solutions and analytical dashboards using <b>Power BI</b> and <b>MicroStrategy</b>.</p>
+        <p class="rv">My career spans <b>banking, healthcare, education, e‑commerce and enterprise technology</b>, with a strong foundation in leading design initiatives, mentoring designers and translating strategic vision into impactful digital products.</p>
+        <h3 class="about-sub rv">AI &amp; the Future of Design</h3>
+        <p class="rv">Today, my focus is on combining years of design expertise with the transformative potential of <b>Artificial Intelligence</b>. From <b>AI powered design workflows</b> and <b>rapid prototyping</b> to <b>intelligent interfaces</b> and <b>scalable design systems</b>, I explore how emerging technologies can enhance creativity, accelerate innovation and redefine digital experiences.</p>
+        <p class="about-philo rv"><span>My design philosophy is simple:</span> simplify complexity, create with purpose and use technology to elevate the human experience.</p>
         <div class="about-actions rv">
           <a class="btn btn-dark" href="#contact">Resume</a>
           <a class="btn about-ghost" href="https://www.linkedin.com/in/rakesh-ksingh/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
