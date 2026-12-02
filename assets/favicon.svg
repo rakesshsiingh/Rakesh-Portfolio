@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FF9A5C"/>
+      <stop offset=".45" stop-color="#F7682E"/>
+      <stop offset="1" stop-color="#D9471A"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B43A10"/>
+      <stop offset="1" stop-color="#8A2A08"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFE2D2"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="2" y="1" width="60" height="57" rx="15"/></clipPath>
+  </defs>
+  <!-- depth: the tile's side, sitting below the face -->
+  <rect x="2" y="6" width="60" height="57" rx="15" fill="url(#side)"/>
+  <!-- face -->
+  <rect x="2" y="1" width="60" height="57" rx="15" fill="url(#face)"/>
+  <g clip-path="url(#clip)">
+    <!-- top gloss -->
+    <path d="M2 1h60v20C46 27 22 27 2 22z" fill="url(#gloss)" opacity=".7"/>
+    <!-- soft inner shade at the bottom -->
+    <rect x="2" y="44" width="60" height="14" fill="#B83A0E" opacity=".18"/>
+  </g>
+  <!-- rim light -->
+  <rect x="2.6" y="1.6" width="58.8" height="55.8" rx="14.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+  <!-- letter shadow (cast down and right) -->
+  <g fill="none" stroke="#7A2406" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.6 2.6)">
+    <path d="M24 45C21.5 37 20.6 28.5 21.4 21.5 22.4 14.5 27.5 10.6 33.5 10.6 39.5 10.6 43.4 12 43.2 15 43 18.4 36 20.4 26.5 21.6"/>
+    <path d="M25.5 24.5C30 28.5 34.5 32 41.5 35.5"/>
+  </g>
+  <!-- letter -->
+  <g fill="none" stroke="url(#ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 45C21.5 37 20.6 28.5 21.4 21.5 22.4 14.5 27.5 10.6 33.5 10.6 39.5 10.6 43.4 12 43.2 15 43 18.4 36 20.4 26.5 21.6"/>
+    <path d="M25.5 24.5C30 28.5 34.5 32 41.5 35.5"/>
+  </g>
+</svg>
