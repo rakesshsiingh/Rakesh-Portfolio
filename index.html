@@ -137,6 +137,24 @@ img { display: block; max-width: 100%; }
 .hero-loc { display: inline-flex; align-items: center; gap: 8px; color: var(--h-ink-2); font-size: 16px; }
 .hero-loc svg { width: 17px; height: 17px; }
 .hero h1 { font-size: clamp(31px, 3.5vw, 46px); line-height: 1.2; font-weight: 600; letter-spacing: -.03em; max-width: 23ch; }
+.hero-solo { grid-template-columns: minmax(0, 1fr); min-height: 660px; align-items: center; }
+.hero-solo .hero-copy { padding-block: 72px 140px; gap: 24px; max-width: 980px; }
+.hero-solo h1 { max-width: none; display: grid; gap: 10px; }
+.hero-name { font-size: clamp(46px, 7.4vw, 104px); line-height: 1; font-weight: 700; letter-spacing: -.045em; color: var(--h-ink); animation: rise-in .9s .05s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-role { font-size: clamp(24px, 3.4vw, 46px); line-height: 1.15; font-weight: 500; letter-spacing: -.03em;
+  background: linear-gradient(92deg, #FF8A4C 0%, #F15A24 45%, #FFC9A8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: rise-in .9s .18s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-solo .hero-lede { font-size: clamp(17.5px, 1.5vw, 20px); line-height: 1.6; max-width: 46ch; animation: rise-in .9s .3s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; animation: rise-in .9s .42s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-actions .btn-outline-light { margin-top: 0; }
+.hero-mail { gap: 10px; border: 1px solid rgba(245, 243, 239, .28); background: rgba(255, 255, 255, .06); color: var(--h-ink);
+  text-transform: uppercase; letter-spacing: .07em; font-size: 14px; font-weight: 700; padding: 15px 30px; backdrop-filter: blur(6px); }
+.hero-mail:hover { border-color: var(--orange); background: rgba(241, 90, 36, .14); }
+.hero-mail svg { width: 18px; height: 18px; }
+.hero-mail .i-done { display: none; }
+.hero-mail.is-copied { border-color: var(--orange); background: var(--orange); color: #fff; }
+.hero-mail.is-copied .i-copy { display: none; }
+.hero-mail.is-copied .i-done { display: block; }
 .hero h1 span { display: block; }
 .hero-lede { font-size: 17.5px; color: var(--h-ink-2); max-width: 56ch; }
 .btn-outline-light {
@@ -823,7 +841,8 @@ img { display: block; max-width: 100%; }
   .site-header.scrolled { height: 70px; }
   .hero { margin-top: -64px; padding-top: 64px; }
   .hero-lede { font-size: 16.5px; }
-  .btn-outline-light { padding: 14px 28px; }
+  .btn-outline-light, .hero-mail { padding: 14px 24px; }
+  .hero-solo .hero-copy { padding-block: 48px 72px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat { padding: 22px 16px 10px 0; }
   .stat + .stat { padding-left: 16px; }
@@ -854,7 +873,7 @@ img { display: block; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ribbon-track, .scroll-cue::before, .portrait { animation: none; }
+  .ribbon-track, .scroll-cue::before, .portrait, .hero-name, .hero-role, .hero-solo .hero-lede, .hero-actions { animation: none; }
   .btn, .card, .shot img, .go, .site-header, .bar { transition: none; }
 }
 
@@ -1992,18 +2011,22 @@ img { display: block; max-width: 100%; }
   <!-- ================= HOME ================= -->
   <div data-page="home">
     <section class="hero" aria-labelledby="heroTitle">
-      <div class="wrap hero-grid">
+      <div class="wrap hero-grid hero-solo">
         <div class="hero-copy">
           <span class="hero-loc">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             Based in India
           </span>
-          <h1 id="heroTitle"><span>I'm Rakesh Singh.</span> I help scaling teams build with clarity and experience&#8209;led design.</h1>
-          <p class="hero-lede">Senior UI/UX, product and data visualisation designer. I turn complex products and dense data into experiences people understand and enjoy using.</p>
-          <button class="btn btn-outline-light" id="toWork">View selected work</button>
-        </div>
-        <div class="hero-photo">
-          <div class="portrait"><img src="assets/portrait-hero.webp" alt="Rakesh Singh in profile, wearing sunglasses and a denim jacket" width="736" height="1004"></div>
+          <h1 id="heroTitle"><span class="hero-name">Rakesh Singh,</span> <span class="hero-role">AI&#8209;Driven Product Designer</span></h1>
+          <p class="hero-lede">I design intelligent digital experiences that unite human needs, business goals, and AI innovation.</p>
+          <div class="hero-actions">
+            <button class="btn btn-outline-light" id="toProfile" type="button">View profile</button>
+            <button class="btn hero-mail" type="button" data-copy-email aria-live="polite">
+              <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>
+              <svg class="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span data-copy-label>Copy email</span>
+            </button>
+          </div>
         </div>
       </div>
       <button class="scroll-cue" id="scrollCue" aria-label="Scroll to the next section"></button>
@@ -4107,8 +4130,8 @@ img { display: block; max-width: 100%; }
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
       </nav>
       <div class="foot-contact">
-        <a class="foot-email" id="emailText" href="mailto:rsinghcreativelead@gmail.com">rsinghcreativelead@gmail.com</a>
-        <div class="foot-phone">+91 98235 43700<button class="copy" id="copyEmail">Copy email</button></div>
+        <a class="foot-email" id="emailText" href="mailto:rakeshhsiingh@gmail.com">rakeshhsiingh@gmail.com</a>
+        <div class="foot-phone">+91 98235 43700<button class="copy" id="copyEmail" type="button" data-copy-email><span data-copy-label>Copy email</span></button></div>
       </div>
     </div>
     <nav class="foot-nav" aria-label="Footer">
@@ -4201,8 +4224,8 @@ img { display: block; max-width: 100%; }
   header.addEventListener('focusin', () => header.classList.remove('away'));
   onScroll();
 
-  document.getElementById('toWork').addEventListener('click', () => {
-    document.getElementById('selected-work').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  document.getElementById('toProfile').addEventListener('click', () => {
+    document.getElementById('about-me').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 
   document.getElementById('scrollCue').addEventListener('click', () => {
@@ -4311,12 +4334,33 @@ img { display: block; max-width: 100%; }
     }
   });
 
-  const copyBtn = document.getElementById('copyEmail');
-  copyBtn.addEventListener('click', () => {
-    const email = document.getElementById('emailText').textContent;
-    const done = () => { copyBtn.textContent = 'Copied'; setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 1800); };
-    const fallback = () => { const s = getSelection(), rg = document.createRange(); rg.selectNodeContents(document.getElementById('emailText')); s.removeAllRanges(); s.addRange(rg); copyBtn.textContent = 'Selected, press Ctrl+C'; };
-    try { navigator.clipboard.writeText(email).then(done, fallback); } catch (e) { fallback(); }
+  /* Copy email: every [data-copy-email] button copies the same address */
+  const EMAIL = 'rakeshhsiingh@gmail.com';
+  const copyText = (t) => {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(() => legacyCopy(t));
+    return legacyCopy(t);
+  };
+  const legacyCopy = (t) => new Promise((ok, no) => {
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.appendChild(ta); ta.select();
+    let done = false; try { done = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); done ? ok() : no();
+  });
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    const label = btn.querySelector('[data-copy-label]') || btn;
+    const base = label.textContent;
+    let timer;
+    btn.addEventListener('click', () => {
+      copyText(EMAIL).then(() => {
+        label.textContent = 'Copied'; btn.classList.add('is-copied');
+      }, () => {
+        label.textContent = EMAIL; btn.classList.remove('is-copied');
+      }).finally(() => {
+        clearTimeout(timer);
+        timer = setTimeout(() => { label.textContent = base; btn.classList.remove('is-copied'); }, 2200);
+      });
+    });
   });
 
   /* Theme toggle: light and dark across every page */
