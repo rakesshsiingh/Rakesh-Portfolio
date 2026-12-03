@@ -330,6 +330,13 @@ img { display: block; max-width: 100%; }
 .ev-btn:hover { border-color: var(--ink-3); transform: translateY(-2px); }
 .ev-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .ev-btn svg { width: 20px; height: 20px; }
+.ev-play { width: 52px; height: 52px; border-color: color-mix(in srgb, var(--orange) 40%, var(--line)); color: var(--orange); }
+.ev-play svg { width: 16px; height: 16px; }
+.ev-play .i-play, .ev-play.paused .i-pause { display: none; }
+.ev-play.paused .i-play { display: block; }
+.ev-meta { display: grid; gap: 10px; }
+.ev-timer { display: block; width: 120px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.ev-timer i { display: block; height: 100%; background: var(--orange); transform-origin: left center; transform: scaleX(var(--p, 0)); }
 .ev-count { font-family: var(--display); font-size: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-left: 4px; }
 .ev-quote blockquote em { font-style: normal; color: var(--orange); }
 .ev-break { display: block; height: .7em; }
@@ -342,6 +349,7 @@ img { display: block; max-width: 100%; }
 .ev-org + .ev-org { border-left-color: var(--ink-3); }
 @media (max-width: 600px) { .ev-orgs { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .ev-quote { animation: none; } .ev-photo, .ev-btn { transition: none; } }
+@media (max-width: 600px) { .ev-nav { gap: 12px; } .ev-play { width: 46px; height: 46px; } .ev-timer { width: 72px; } }
 
 /* ---------- Footer: black band on every page (same in both themes) ---------- */
 .site-footer {
@@ -2288,7 +2296,8 @@ img { display: block; max-width: 100%; }
             <div class="ev-nav">
               <button class="ev-btn" type="button" data-ev-step="-1" aria-label="Previous endorsement"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
               <button class="ev-btn" type="button" data-ev-step="1" aria-label="Next endorsement"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-              <span class="ev-count" aria-hidden="true"><span class="ev-cur">01</span> / 07</span>
+              <button class="ev-btn ev-play" type="button" aria-label="Pause auto play" aria-pressed="false"><svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1"/><rect x="11.8" y="4" width="3.2" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.3v11.4a.8.8 0 0 0 1.2.7l9-5.7a.8.8 0 0 0 0-1.4l-9-5.7a.8.8 0 0 0-1.2.7z"/></svg></button>
+              <span class="ev-meta"><span class="ev-count" aria-hidden="true"><span class="ev-cur">01</span> / 07</span><span class="ev-timer" aria-hidden="true"><i></i></span></span>
             </div>
           </div>
         </div>
@@ -4456,8 +4465,33 @@ img { display: block; max-width: 100%; }
     photos.forEach(p => p.setAttribute('aria-pressed', String(+p.dataset.ev === at)));
     cur.textContent = String(at + 1).padStart(2, '0');
   };
-  photos.forEach(p => p.addEventListener('click', () => show(+p.dataset.ev)));
-  root.querySelectorAll('[data-ev-step]').forEach(b => b.addEventListener('click', () => show(at + +b.dataset.evStep)));
+  /* Auto play: each quote stays long enough to read (about 5 s plus time per word, 6 to 15 s),
+     pauses while hovered, focused, off screen or in a background tab, and has a play/pause button */
+  const playBtn = root.querySelector('.ev-play'), bar = root.querySelector('.ev-timer');
+  const words = quotes.map(q => q.querySelector('blockquote').textContent.trim().split(/s+/).length);
+  const dur = i => Math.min(15000, Math.max(6000, 4500 + words[i] * 230));
+  let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches, hover = false, inView = true, elapsed = 0, last = 0;
+  const running = () => !userPaused && !hover && inView && !document.hidden;
+  const setBar = () => bar.style.setProperty('--p', Math.min(1, elapsed / dur(at)).toFixed(4));
+  const restart = () => { elapsed = 0; setBar(); };
+  const tick = now => {
+    if (last && running()) { elapsed += now - last; if (elapsed >= dur(at)) { show(at + 1); restart(); } else setBar(); }
+    last = now; requestAnimationFrame(tick);
+  };
+  const syncBtn = () => {
+    playBtn.classList.toggle('paused', userPaused);
+    playBtn.setAttribute('aria-pressed', String(userPaused));
+    playBtn.setAttribute('aria-label', userPaused ? 'Play auto play' : 'Pause auto play');
+  };
+  playBtn.addEventListener('click', () => { userPaused = !userPaused; syncBtn(); });
+  root.addEventListener('mouseenter', () => { hover = true; });
+  root.addEventListener('mouseleave', () => { hover = false; });
+  root.addEventListener('focusin', e => { if (e.target !== playBtn) hover = true; });
+  root.addEventListener('focusout', () => { hover = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: .35 }).observe(root);
+  photos.forEach(p => p.addEventListener('click', () => { show(+p.dataset.ev); restart(); }));
+  root.querySelectorAll('[data-ev-step]').forEach(b => b.addEventListener('click', () => { show(at + +b.dataset.evStep); restart(); }));
+  syncBtn(); requestAnimationFrame(tick);
 })();
 
 /* Tele Home prototype chapters: click to jump, highlight the one playing */
