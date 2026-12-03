@@ -326,6 +326,16 @@ img { display: block; max-width: 100%; }
 .ev-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .ev-btn svg { width: 20px; height: 20px; }
 .ev-count { font-family: var(--display); font-size: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.ev-quote blockquote em { font-style: normal; color: var(--orange); }
+.ev-break { display: block; height: .7em; }
+.ev-awards { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.ev-awards li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px 7px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--orange) 35%, var(--line)); background: color-mix(in srgb, var(--orange) 8%, transparent);
+  font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--ink); }
+.ev-awards svg { width: 16px; height: 16px; color: var(--orange); }
+.ev-orgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-top: 20px; border-top: 1px solid var(--line); }
+.ev-org { display: block; padding-left: 14px; border-left: 2px solid var(--orange); }
+.ev-org + .ev-org { border-left-color: var(--ink-3); }
+@media (max-width: 600px) { .ev-orgs { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .ev-quote { animation: none; } .ev-photo, .ev-btn { transition: none; } }
 
 /* ---------- Footer: black band on every page (same in both themes) ---------- */
@@ -2228,7 +2238,7 @@ img { display: block; max-width: 100%; }
             </div>
             <div class="ev-col">
               <button class="ev-photo" type="button" data-ev="5" aria-pressed="false" aria-label="Show endorsement from The Go-Getter Award"><span class="ev-ph" aria-hidden="true"><i>GA</i><small>Photo</small></span></button>
-              <button class="ev-photo" type="button" data-ev="6" aria-pressed="false" aria-label="Show endorsement from Dubai Islamic Bank"><span class="ev-ph" aria-hidden="true"><i>DIB</i><small>Photo</small></span></button>
+              <button class="ev-photo" type="button" data-ev="6" aria-pressed="false" aria-label="Show recognition from Dubai Islamic Bank and Nice Software Solutions"><span class="ev-ph" aria-hidden="true"><i>DIB</i><small>Photo</small></span></button>
             </div>
           </div>
           <div class="ev-copy">
@@ -2258,8 +2268,16 @@ img { display: block; max-width: 100%; }
                 <figcaption><span class="t-name">The Go-Getter Award</span><span class="t-role"><b>Nice Software Solutions India Pvt. Ltd.</b></span></figcaption>
               </figure>
               <figure class="ev-quote long" data-ev="6" hidden>
-                <blockquote>“Proud to have worked with our client, Dubai Islamic Bank, in a Senior UI/UX role, contributing from initial research to final design delivery. Over 2.5 years, this journey gave me the opportunity to design meaningful dashboard applications across multiple modules, aligning user experience with business goals and client expectations. Grateful to receive appreciation from both Dubai Islamic Bank and Nice Software Solutions India Pvt. Ltd. A special chapter of learning, trust, ownership, and recognition.”</blockquote>
-                <figcaption><span class="t-name">Dubai Islamic Bank</span><span class="t-role">Senior UI/UX Recognition</span></figcaption>
+                <ul class="ev-awards" aria-label="Recognitions">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Customer Hero</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h2.5a2 2 0 0 1 0 4H17M7 5H4.5a2 2 0 0 0 0 4H7"/></svg>Customer Kudos</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5.5a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17.2 20H7"/></svg>Customer Delight</li>
+                </ul>
+                <blockquote>“Proud to have worked with our client, <em>Dubai Islamic Bank</em>, in a <em>Senior UI/UX role</em>, contributing from initial research to final design delivery. Over 2.5 years, this journey gave me the opportunity to design meaningful dashboard <em>applications</em> across multiple modules, aligning user experience with business goals and client expectations.<span class="ev-break"></span>Grateful to receive appreciation from both Dubai Islamic Bank and Nice Software Solutions India Pvt. Ltd. A special chapter of learning, trust, ownership, and recognition.”</blockquote>
+                <figcaption class="ev-orgs">
+                  <span class="ev-org"><span class="t-name">Dubai Islamic Bank</span><span class="t-role">Client · Senior UI/UX role, 2.5 years</span></span>
+                  <span class="ev-org"><span class="t-name">Nice Software Solutions</span><span class="t-role">Employer · India Pvt. Ltd.</span></span>
+                </figcaption>
               </figure>
             </div>
             <div class="ev-nav">
