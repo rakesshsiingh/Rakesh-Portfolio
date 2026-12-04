@@ -1122,6 +1122,7 @@ img { display: block; max-width: 100%; }
 .az .az-out-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
 .az .az-out-icon svg{width:24px;height:24px;color:var(--gold);}
 .az .az-out-num{font-family:var(--display);font-size:52px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--gold);margin-bottom:8px;}
+.az .az-out-num.az-out-word{font-size:34px;line-height:52px;letter-spacing:-.02em;white-space:nowrap;}
 .az .az-out-label{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;}
 .az .az-out-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6;}
 
@@ -2893,7 +2894,7 @@ img { display: block; max-width: 100%; }
       <span>UX Case Study &nbsp;·&nbsp; Enterprise Power Apps &nbsp;·&nbsp; 2026</span>
     </div>
     <h1 class="az-delay-1 rv" id="csAzTitle">AstraZeneca<br><span class="az-accent">Research Governance</span></h1>
-    <p class="az-hero-sub az-delay-2 rv">Designing a dual role governance platform that eliminated manual follow ups and gave Study Leads and the Secretariat real time visibility across the entire research submission lifecycle.</p>
+    <p class="az-hero-sub az-delay-2 rv">A Power Apps tool for submitting and reviewing research governance requests. I designed it for two groups: the Study Leads who submit, and the Secretariat who review and approve.</p>
     <div class="az-hero-tags az-delay-3 rv">
       <span class="az-htag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Senior UI/UX Designer</span>
       <span class="az-htag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Microsoft Power Apps</span>
@@ -2910,10 +2911,10 @@ img { display: block; max-width: 100%; }
     <div class="az-ov-stack">
       <div class="az-ov-text rv">
         <p class="az-eyebrow az-eyebrow-m">Project overview</p>
-        <h2 class="az-sh" style="white-space:nowrap;">One platform. Two very different jobs to do.</h2>
+        <h2 class="az-sh">One app, two kinds of users.</h2>
         <div class="az-divider-gold" style="margin-bottom:20px;"></div>
-        <p class="az-sd">AstraZeneca needed to digitize and centralize its research governance submission and review process. Study Leads were submitting documents through email chains with no reliable way to know where their submission stood. The Secretariat was managing multiple active projects without a single source of truth on approvals, reviewer assignments, or backlog volume.</p>
-        <p class="az-sd" style="margin-top:16px;">The brief was clear: build a Power Apps based platform that solved both problems without making either user group feel they were using the other person's tool.</p>
+        <p class="az-sd">AstraZeneca ran research governance over email. Study Leads sent their documents in and then had no easy way to find out where things stood. The Secretariat tracked approvals, reviewers and backlog across many projects without one place that held it all.</p>
+        <p class="az-sd" style="margin-top:16px;">My job was to design one Power Apps platform for both groups. The hard part was making it feel right for each of them, so a Study Lead never felt they were using an admin tool, and the Secretariat never felt they were using a form.</p>
       </div>
       <div class="az-ov-stage rv">
         <img class="az-ov-shot" src="assets/cs-astrazeneca/overview.png" width="1190" height="864" alt="Submission dashboard on desktop" loading="lazy">
@@ -2921,19 +2922,19 @@ img { display: block; max-width: 100%; }
         <div class="az-pop az-pop-1">
           <p class="az-pop-eyebrow">Study lead</p>
           <h4 class="az-pop-title">Submit &amp; track submissions</h4>
-          <p class="az-pop-text">Doctors and researchers filing governance documentation across a 3 step guided form.</p>
+          <p class="az-pop-text">Doctors and researchers who fill in a 3 step form and then track it.</p>
         </div>
 
         <div class="az-pop az-pop-2">
           <p class="az-pop-eyebrow">Shared goal</p>
-          <h4 class="az-pop-title">Real time visibility, zero manual follow ups</h4>
-          <p class="az-pop-text">Status, reviewer identity, and approval stage visible to both roles without any email required.</p>
+          <h4 class="az-pop-title">Know where every submission is</h4>
+          <p class="az-pop-text">Status, reviewer and stage visible to both sides, without having to email anyone.</p>
         </div>
 
         <div class="az-pop az-pop-3">
           <p class="az-pop-eyebrow">Secretariat</p>
           <h4 class="az-pop-title">Review, assign &amp; approve</h4>
-          <p class="az-pop-text">Administrative team managing the full pipeline with KPI oversight and reviewer assignment controls.</p>
+          <p class="az-pop-text">The admin team who see the whole pipeline and assign reviewers.</p>
         </div>
       </div>
     </div>
@@ -2945,26 +2946,26 @@ img { display: block; max-width: 100%; }
   <div class="az-wrap">
     <div class="az-text-center rv">
       <p class="az-eyebrow az-eyebrow-gold" style="justify-content:center;">The problem</p>
-      <h2 class="az-sh az-sh-w">Two roles.<br>Two completely different breakdowns.</h2>
-      <p class="az-sd-w" style="max-width:600px;margin:0 auto;">Client interviews uncovered distinct failure modes for each user type. A generic solution would have served neither well.</p>
+      <h2 class="az-sh az-sh-w">Each group was stuck in a different way.</h2>
+      <p class="az-sd-w" style="max-width:600px;margin:0 auto;">I spoke to both groups early on. Their problems barely overlapped, so one generic screen wasn't going to work for either.</p>
     </div>
     <div class="az-prob-grid" style="margin-top:52px;">
       <div class="az-prob-card az-prob-card-lead rv">
         <div class="az-pc-icon az-pc-icon-m"><svg viewBox="0 0 24 24" fill="none" stroke="#C73C7F" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
-        <h4>Study Lead: Submission Black Hole</h4>
+        <h4>Study Leads: no idea what happened next</h4>
         <div class="az-prob-points">
-          <div class="az-pp"><span class="az-pp-dot az-pp-dot-m"></span>Could not tell if a submission had been opened, reviewed, or rejected without emailing the Secretariat directly.</div>
-          <div class="az-pp"><span class="az-pp-dot az-pp-dot-m"></span>Had no visibility into which reviewer was assigned to their project.</div>
-          <div class="az-pp"><span class="az-pp-dot az-pp-dot-m"></span>Multi step requirements across governance, safety, and budget had no structured flow. Missing fields was a real risk.</div>
+          <div class="az-pp"><span class="az-pp-dot az-pp-dot-m"></span>They couldn't tell if a submission had been opened, reviewed or rejected without emailing the Secretariat.</div>
+          <div class="az-pp"><span class="az-pp-dot az-pp-dot-m"></span>They didn't know which reviewer had their project.</div>
+          <div class="az-pp"><span class="az-pp-dot az-pp-dot-m"></span>Governance, safety and budget details had no set order, so it was easy to miss something.</div>
         </div>
       </div>
       <div class="az-prob-card az-prob-card-sec rv">
         <div class="az-pc-icon az-pc-icon-n"><svg viewBox="0 0 24 24" fill="none" stroke="#5BA8D9" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12a8 8 0 1 1-5-7.4"/></svg></div>
-        <h4>Secretariat: No Pipeline View</h4>
+        <h4>Secretariat: no view of the pipeline</h4>
         <div class="az-prob-points">
-          <div class="az-pp"><span class="az-pp-dot az-pp-dot-n"></span>No aggregate view of how many submissions were active, under review, or blocked. Workload was invisible until it became a backlog.</div>
-          <div class="az-pp"><span class="az-pp-dot az-pp-dot-n"></span>Filtering by TA, type, or study lead required manual spreadsheet work entirely outside the system.</div>
-          <div class="az-pp"><span class="az-pp-dot az-pp-dot-n"></span>Reviewer assignment and status updates happened through separate email threads with no record in the submission itself.</div>
+          <div class="az-pp"><span class="az-pp-dot az-pp-dot-n"></span>There was no count of what was active, under review or stuck, so a backlog only showed up once it was already a problem.</div>
+          <div class="az-pp"><span class="az-pp-dot az-pp-dot-n"></span>Filtering by TA, type or Study Lead meant building a spreadsheet by hand.</div>
+          <div class="az-pp"><span class="az-pp-dot az-pp-dot-n"></span>Reviewers were assigned and statuses updated in separate email threads, with nothing recorded on the submission.</div>
         </div>
       </div>
     </div>
@@ -2976,10 +2977,10 @@ img { display: block; max-width: 100%; }
   <div class="az-wrap">
     <div class="az-text-center rv">
       <p class="az-eyebrow az-eyebrow-m" style="justify-content:center;">Information architecture</p>
-      <h2 class="az-sh">Role resolved at authentication.<br>No manual switching.</h2>
+      <h2 class="az-sh">The app knows who you are when you sign in.</h2>
       <div class="az-divider-gold" style="margin:0 auto 20px;"></div>
-      <p class="az-sd" style="max-width:660px;margin:0 auto 12px;">The architecture was built around one principle: the system should know who you are and route you directly to your workspace. Role assignment happens via the AZ Active Directory lookup on app start, not through a user facing toggle that could be chosen incorrectly.</p>
-      <p class="az-sd" style="max-width:660px;margin:0 auto;">Two distinct zones enter from a shared authentication screen. The Study Lead zone is built around submission velocity and personal tracking. The Secretariat zone is built around pipeline oversight and governance execution.</p>
+      <p class="az-sd" style="max-width:660px;margin:0 auto 12px;">I didn't want people choosing their role from a toggle, because someone would eventually pick the wrong one. Instead the app checks the AstraZeneca directory when it opens and takes each person straight to their own workspace.</p>
+      <p class="az-sd" style="max-width:660px;margin:0 auto;">So there are two areas behind one sign in. The Study Lead side is about getting a submission in and following it. The Secretariat side is about seeing everything and moving it along.</p>
     </div>
     <div class="az-ia-grid rv" style="margin-top:48px;">
       <div class="az-ia-card az-delay-1 rv">
@@ -2990,24 +2991,24 @@ img { display: block; max-width: 100%; }
         </div>
         <div class="az-ia-divider"></div>
         <div class="az-ia-body">
-          <div class="az-ia-step"><div class="az-ia-num az-n-lead">1</div><div class="az-ia-text">Role resolved dashboard showing personal submission KPIs and recent activity.</div></div>
-          <div class="az-ia-step"><div class="az-ia-num az-n-lead">2</div><div class="az-ia-text">Filterable table scoped to their own submissions, with reviewer names and live status.</div></div>
-          <div class="az-ia-step"><div class="az-ia-num az-n-lead">3</div><div class="az-ia-text">Three step guided submission across Study Details, Governance &amp; Safety, and Budget &amp; Documents, with progressive disclosure.</div></div>
-          <div class="az-ia-step"><div class="az-ia-num az-n-lead">4</div><div class="az-ia-text">Autosave every 2 minutes so no data is lost if the session is interrupted.</div></div>
+          <div class="az-ia-step"><div class="az-ia-num az-n-lead">1</div><div class="az-ia-text">A dashboard with their own submission counts and recent activity.</div></div>
+          <div class="az-ia-step"><div class="az-ia-num az-n-lead">2</div><div class="az-ia-text">A table of only their submissions, with the reviewer's name and current status.</div></div>
+          <div class="az-ia-step"><div class="az-ia-num az-n-lead">3</div><div class="az-ia-text">A 3 step form: Study Details, Governance &amp; Safety, then Budget &amp; Documents.</div></div>
+          <div class="az-ia-step"><div class="az-ia-num az-n-lead">4</div><div class="az-ia-text">Autosave every 2 minutes, so nothing is lost if they get pulled away.</div></div>
         </div>
       </div>
       <div class="az-ia-card az-delay-2 rv">
         <div class="az-ia-head">
           <span class="az-ia-badge az-b-sec">Secretariat zone</span>
           <h4>Review &amp; governance</h4>
-          <p>For the administrative team managing approvals pipeline wide.</p>
+          <p>For the admin team handling approvals across every project.</p>
         </div>
         <div class="az-ia-divider"></div>
         <div class="az-ia-body">
-          <div class="az-ia-step"><div class="az-ia-num az-n-sec">1</div><div class="az-ia-text">KPI command center: total, under review, in progress, completed, approved, and rejected, all visible on landing.</div></div>
-          <div class="az-ia-step"><div class="az-ia-num az-n-sec">2</div><div class="az-ia-text">Master data table with filters for Year, TA, Type, Scope, and Study Lead across all 47+ active submissions.</div></div>
-          <div class="az-ia-step"><div class="az-ia-num az-n-sec">3</div><div class="az-ia-text">Single review screen with study details, governance flags, and budget codes. No context switching between screens.</div></div>
-          <div class="az-ia-step"><div class="az-ia-num az-n-sec">4</div><div class="az-ia-text">Reviewer assignment and access controls in a persistent side panel, clearly separated from read only content.</div></div>
+          <div class="az-ia-step"><div class="az-ia-num az-n-sec">1</div><div class="az-ia-text">Counts for every status (total, under review, in progress, completed, approved and rejected) as soon as they land.</div></div>
+          <div class="az-ia-step"><div class="az-ia-num az-n-sec">2</div><div class="az-ia-text">One table of all 47+ active submissions, filterable by Year, TA, Type, Scope and Study Lead.</div></div>
+          <div class="az-ia-step"><div class="az-ia-num az-n-sec">3</div><div class="az-ia-text">One review screen with the study details, governance flags and budget codes together.</div></div>
+          <div class="az-ia-step"><div class="az-ia-num az-n-sec">4</div><div class="az-ia-text">Reviewer and access controls in a side panel that stays put, kept apart from the read only details.</div></div>
         </div>
       </div>
     </div>
@@ -3019,8 +3020,8 @@ img { display: block; max-width: 100%; }
   <div class="az-wrap-wide">
     <div class="az-text-center rv">
       <p class="az-eyebrow az-eyebrow-gold" style="justify-content:center;">Design walkthrough</p>
-      <h2 class="az-sh az-sh-w">Every screen. Every decision.</h2>
-      <p class="az-sd-w" style="max-width:560px;margin:0 auto 0;">Eight high fidelity screens delivered to AstraZeneca brand guidelines, each solving a specific problem identified during discovery.</p>
+      <h2 class="az-sh az-sh-w">The screens, and why they look the way they do.</h2>
+      <p class="az-sd-w" style="max-width:560px;margin:0 auto 0;">I designed eight high fidelity screens to AstraZeneca's brand guidelines. Here are seven of them, with the reasoning behind the main choices.</p>
     </div>
 
     <!-- S1: LANDING -->
@@ -3044,15 +3045,15 @@ img { display: block; max-width: 100%; }
           <div class="az-ann-stack" style="justify-content:center;">
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-gold">Design rationale</div>
-              <p style="color:rgba(255,255,255,.75);">The landing page is intentionally neutral. Before authentication the system cannot personalize anything. Presenting "Study Lead" and "Secretariat" as the two primary actions sets clear expectations and routes users without requiring them to navigate a generic home screen first.</p>
+              <p style="color:rgba(255,255,255,.75);">Before sign in the app doesn't know who you are yet, so I kept this page neutral. The two main buttons, "Study Lead" and "Secretariat", tell people straight away where they're going.</p>
             </div>
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-gold">The macro stats strip</div>
-              <p style="color:rgba(255,255,255,.75);">47+ active studies, 12 reviewers, and a 3 step process appear below the CTAs. These ground both user types in the scale of the system before they enter it, and communicate the structured nature of the process from the first screen.</p>
+              <p style="color:rgba(255,255,255,.75);">Under the buttons I added three numbers: 47+ active studies, 12 reviewers and a 3 step process. They give people a sense of scale and show them the process is short before they start.</p>
             </div>
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-teal">Brand alignment</div>
-              <p style="color:rgba(255,255,255,.75);">Deep mulberry gradient with the AstraZeneca arrow mark and the gold accent from the brand palette. The visual weight immediately signals an enterprise grade platform, not a generic form tool.</p>
+              <p style="color:rgba(255,255,255,.75);">I used AstraZeneca's mulberry, the arrow mark and the gold accent from their palette, so it reads as an official AstraZeneca tool from the first screen.</p>
             </div>
           </div>
         </div>
@@ -3075,11 +3076,11 @@ img { display: block; max-width: 100%; }
           <div class="az-ann-stack" style="justify-content:center;">
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-gold">KPI tiles scoped to the individual</div>
-              <p style="color:rgba(255,255,255,.75);">This dashboard only counts the signed in user's submissions. The four tiles at the top show Active, Under Review, Approved, and Rejected, each with a distinct status colour that is never reused elsewhere in the interface.</p>
+              <p style="color:rgba(255,255,255,.75);">The counts here are only for the person signed in: Active, Under Review, Approved and Rejected. Each status has its own colour, and I didn't use those colours for anything else.</p>
             </div>
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-navy">Reviewer name as a dedicated column</div>
-              <p style="color:rgba(255,255,255,.75);">Surfacing the assigned reviewer's name directly in the table answered the most common manual follow up request from user interviews. "Not yet assigned" renders clearly rather than showing a blank cell that could be mistaken for a data error.</p>
+              <p style="color:rgba(255,255,255,.75);">"Who's reviewing my submission?" was the question Study Leads emailed about most, so the reviewer got its own column. When nobody is assigned yet it says "Not yet assigned" instead of leaving a blank that looks like an error.</p>
             </div>
           </div>
           <div>
@@ -3115,7 +3116,7 @@ img { display: block; max-width: 100%; }
           <div class="az-ann-stack" style="justify-content:center;">
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-gold">Progressive 3 step disclosure</div>
-              <p style="color:rgba(255,255,255,.75);">All fields on a single screen would be unworkable for a doctor mid study. Breaking by topic across classification, governance, and budget matches the actual mental model of how research documentation is organized.</p>
+              <p style="color:rgba(255,255,255,.75);">Putting every field on one page would have been too much for a doctor in the middle of a study. I split the form by topic (study, governance, budget), which is how they already think about the paperwork.</p>
             </div>
           </div>
         </div>
@@ -3143,7 +3144,7 @@ img { display: block; max-width: 100%; }
           <div class="az-ann-stack" style="justify-content:center;">
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-teal">High risk ERT callout</div>
-              <p style="color:rgba(255,255,255,.75);">When ERT risk is flagged High, an amber warning surfaces immediately, not as a post submission error. The Study Lead needs to know right then that a Patient Safety sign off will add 5 business days.</p>
+              <p style="color:rgba(255,255,255,.75);">If someone marks ERT risk as High, an amber warning appears right there in the form. The Study Lead needs to know at that moment that Patient Safety sign off will add 5 business days, not find out after submitting.</p>
             </div>
           </div>
         </div>
@@ -3173,15 +3174,15 @@ img { display: block; max-width: 100%; }
           <div class="az-ann-stack" style="justify-content:center;">
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-gold">Project codes as free text</div>
-              <p style="color:rgba(255,255,255,.75);">PO#, DLOP ID, and D Code are typed in, not dropdowns. These identifiers are generated externally and a dropdown would require a data sync that doesn't exist. Monospace typography is applied so codes read unambiguously as reference values.</p>
+              <p style="color:rgba(255,255,255,.75);">PO#, DLOP ID and D Code are typed in rather than picked from a list. They come from other systems, and a dropdown would have needed a data sync that didn't exist. I set them in a monospace font so they're easy to read and check.</p>
             </div>
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-teal">Upload with confirmation state</div>
-              <p style="color:rgba(255,255,255,.75);">Once a file is attached, its name and file size appear in a green confirmation bar. This prevents accidental double uploads and gives the Study Lead certainty that the correct file was captured before submitting.</p>
+              <p style="color:rgba(255,255,255,.75);">When a file is attached, its name and size show in a green bar. Study Leads can check it's the right file before they submit, and they don't upload it twice by mistake.</p>
             </div>
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-navy">Stepper always visible</div>
-              <p style="color:rgba(255,255,255,.75);">The three step indicator is persistent throughout the form. Completed steps show a checkmark. The user always knows where they are and what remains. This is especially important in a session that may be resumed days later.</p>
+              <p style="color:rgba(255,255,255,.75);">The step indicator stays on screen the whole time, with a tick on finished steps. That matters most when someone comes back to a half done form days later.</p>
             </div>
           </div>
         </div>
@@ -3205,12 +3206,12 @@ img { display: block; max-width: 100%; }
         <div class="az-landing-role-split-rev">
           <div class="az-ann-stack" style="justify-content:center;">
             <div class="az-ann az-ann-dark rv">
-              <div class="az-ann-label az-al-gold">KPI tiles as an operational triage tool</div>
-              <p style="color:rgba(255,255,255,.75);">All Submissions (47), Under Review (9), In Progress (11), Completed (14), Approved (10), Rejected (15). These are not summary statistics for a report. They are actionable indicators. A spike in "Under Review" is a visible signal that assignments need to happen now, before the meeting where someone asks why things are stalled.</p>
+              <div class="az-ann-label az-al-gold">Counts that tell them what to do next</div>
+              <p style="color:rgba(255,255,255,.75);">All Submissions (47), Under Review (9), In Progress (11), Completed (14), Approved (10), Rejected (15). The Secretariat uses these to decide what to work on. If "Under Review" starts climbing, they know reviewers need assigning before anything stalls.</p>
             </div>
             <div class="az-ann az-ann-dark rv">
-              <div class="az-ann-label az-al-navy">Eight Table Columns, All Justified</div>
-              <p style="color:rgba(255,255,255,.75);">During client review, a request came in to reduce columns to "simplify" the table. The counter argument, which was accepted, was that a Secretariat reviewer managing 47 submissions needs all dimensions simultaneously, not spread across multiple navigations. Reducing columns would have created more clicks, not less confusion.</p>
+              <div class="az-ann-label az-al-navy">Why I kept all eight columns</div>
+              <p style="color:rgba(255,255,255,.75);">In a client review, someone asked me to cut columns to make the table simpler. I pushed back. The Secretariat compares 47 submissions across every column at once, so hiding columns would only have meant more clicking. They agreed, and all eight stayed.</p>
             </div>
           </div>
           <button class="az-frame az-frame-dark az-zoom rv" type="button" style="margin:0;" data-full="assets/cs-astrazeneca/secretariat-dashboard.png" data-caption="Reviewer dashboard" aria-label="View Reviewer dashboard full screen">
@@ -3243,15 +3244,15 @@ img { display: block; max-width: 100%; }
           <div class="az-ann-stack" style="justify-content:center;">
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-gold">All submission data in one scrollable view</div>
-              <p style="color:rgba(255,255,255,.75);">Study Details, Governance &amp; Safety, and Budget &amp; Documents appear as collapsible accordion sections on a single screen. The Secretariat can expand only what's relevant without navigating away, keeping the status panel and reviewer assignment tools always visible in the right column.</p>
+              <p style="color:rgba(255,255,255,.75);">The three parts of the submission sit in collapsible sections on one screen. Reviewers open only what they need, and the status and reviewer controls stay visible on the right.</p>
             </div>
             <div class="az-ann az-ann-dark rv">
               <div class="az-ann-label az-al-teal">ERT high risk flag persists on the review screen</div>
-              <p style="color:rgba(255,255,255,.75);">When ERT risk was flagged High during submission, the amber callout reappears on the reviewer's screen, not just on the Study Lead's form. Making it a persistent callout rather than a buried field value ensures it is never missed under a heavy review workload.</p>
+              <p style="color:rgba(255,255,255,.75);">If the Study Lead flagged ERT risk as High, the same amber warning shows up here too. On a busy day a reviewer could easily skim past it if it were just another field.</p>
             </div>
             <div class="az-ann az-ann-dark rv">
-              <div class="az-ann-label az-al-navy">Reviewer chips vs. text list</div>
-              <p style="color:rgba(255,255,255,.75);">Reviewer and Additional Access assignments use removable chip controls rather than a static text list. Each chip is independently removable, making it fast to swap reviewers mid cycle. The two access levels, "Can change status" and "View only", are in separate controls so there is no ambiguity about what each person can do.</p>
+              <div class="az-ann-label az-al-navy">Reviewers as chips</div>
+              <p style="color:rgba(255,255,255,.75);">Reviewers and extra access are shown as chips that can each be removed, so swapping a reviewer halfway through takes one click. "Can change status" and "View only" are separate controls, so it's always clear who can do what.</p>
             </div>
           </div>
         </div>
@@ -3264,28 +3265,28 @@ img { display: block; max-width: 100%; }
   <div class="az-wrap">
     <div class="az-text-center rv">
       <p class="az-eyebrow az-eyebrow-m" style="justify-content:center;">Key design decisions</p>
-      <h2 class="az-sh">The choices that<br>shaped the experience.</h2>
+      <h2 class="az-sh">The decisions that mattered most.</h2>
     </div>
     <div class="az-dec-grid" style="margin-top:44px;">
       <div class="az-dec az-dec-m az-delay-1 rv">
         <div class="az-dec-icon az-di-m"><svg viewBox="0 0 24 24" fill="none" stroke="var(--m6)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h4>Role Resolved at Authentication, Not by User Choice</h4>
-        <p>A Study Lead who clicks the wrong role sees the wrong dashboard with no graceful recovery. By resolving role from the AZ directory via Power Apps' User() function on OnStart, the correct workspace is always presented automatically, with zero friction and no error state.</p>
+        <h4>The app works out your role</h4>
+        <p>If a Study Lead picked the wrong role, they'd land on the wrong dashboard with no easy way back. So the app reads their role from the AstraZeneca directory when it starts (Power Apps' User() on OnStart) and opens the right workspace.</p>
       </div>
       <div class="az-dec az-dec-navy az-delay-2 rv">
         <div class="az-dec-icon az-di-navy"><svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-        <h4>Status as a Semantic System, Never a Reused Colour</h4>
-        <p>Each status has a distinct hue drawn from the AstraZeneca palette that is never reused for categorical data. Sharing a colour between "Approved" and an Oncology TA label would force the user to interpret colour by context, which breaks under any level of cognitive load.</p>
+        <h4>One colour per status, used nowhere else</h4>
+        <p>Each status has its own colour from the AstraZeneca palette, and I kept those colours out of everything else. If "Approved" and an Oncology label were the same green, people would have to stop and work out which one they were looking at.</p>
       </div>
       <div class="az-dec az-dec-teal az-delay-3 rv">
         <div class="az-dec-icon az-di-teal"><svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><circle cx="12" cy="12" r="11"/><path d="M12 7v5l3 3"/></svg></div>
-        <h4>Autosave at Every Step, Not Just on Explicit Action</h4>
-        <p>Research governance submissions are complex and completed across multiple sessions. Requiring the user to remember "Save as Draft" before closing would result in data loss on the first interruption. Autosave every 2 minutes, shown with a timestamp, removes that anxiety entirely.</p>
+        <h4>Autosave, so nobody loses work</h4>
+        <p>These submissions are long and usually take more than one sitting. If people had to remember "Save as Draft", someone would lose their work the first time they got interrupted. The form saves every 2 minutes and shows when it last saved.</p>
       </div>
       <div class="az-dec az-dec-gold az-delay-4 rv">
         <div class="az-dec-icon az-di-gold"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
-        <h4>ERT high risk flag surfaced on submission and review both</h4>
-        <p>The ERT warning appears when the Study Lead selects "Yes" and again on the Secretariat's review screen. It is a persistent amber callout, not a field value buried in a data row. One missed high risk flag can delay a research project by weeks. Treating it as data would be the wrong call.</p>
+        <h4>The ERT warning shows on both sides</h4>
+        <p>The ERT warning appears when the Study Lead selects "Yes", and again on the Secretariat's review screen. A missed high risk flag can hold a study up for weeks, so I made it an amber callout rather than another value in a row.</p>
       </div>
     </div>
   </div>
@@ -3296,7 +3297,7 @@ img { display: block; max-width: 100%; }
   <div class="az-wrap">
     <div class="az-text-center rv">
       <p class="az-eyebrow az-eyebrow-gold" style="justify-content:center;">Design process</p>
-      <h2 class="az-sh az-sh-w">How the work<br>was structured.</h2>
+      <h2 class="az-sh az-sh-w">How I worked through it.</h2>
     </div>
     <div class="az-proc rv" aria-roledescription="carousel" aria-label="Design process, 6 steps">
       <div class="az-rail">
@@ -3317,42 +3318,42 @@ img { display: block; max-width: 100%; }
             <span class="az-proc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
             <div class="az-tl-step">Step 01</div>
             <h3 class="az-proc-title">Discovery &amp; research</h3>
-            <p class="az-proc-body">Interviewed 5 Study Leads and 3 Secretariat administrators. Mapped the real submission journey, including all the manual steps that happened between official system touchpoints, not the assumed one.</p>
+            <p class="az-proc-body">I interviewed 5 Study Leads and 3 people from the Secretariat, and mapped how a submission really moved, including all the emails and spreadsheets in between.</p>
           </li>
           <li class="az-proc-card" aria-roledescription="slide" aria-label="2 of 6">
             <span class="az-proc-num" aria-hidden="true">02</span>
             <span class="az-proc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
             <div class="az-tl-step">Step 02</div>
             <h3 class="az-proc-title">Architecture &amp; wireframes</h3>
-            <p class="az-proc-body">Defined the role based IA, information hierarchy, and data model. Wireframed all screens and tested the submission flow against actual document requirements before moving to visual design.</p>
+            <p class="az-proc-body">I worked out the structure for both roles and what data each screen needed, then wireframed everything and checked the form against real submission documents before any visual design.</p>
           </li>
           <li class="az-proc-card" aria-roledescription="slide" aria-label="3 of 6">
             <span class="az-proc-num" aria-hidden="true">03</span>
             <span class="az-proc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
             <div class="az-tl-step">Step 03</div>
             <h3 class="az-proc-title">Feasibility alignment</h3>
-            <p class="az-proc-body">Reviewed all proposed UI components with the Power Apps development team. Tagged each as Native, Conditional Formatting, or Custom, creating an unambiguous handoff map with no development surprises.</p>
+            <p class="az-proc-body">I went through every component with the Power Apps developers and tagged each one as Native, Conditional Formatting or Custom, so we all knew what was easy to build and what wasn't.</p>
           </li>
           <li class="az-proc-card" aria-roledescription="slide" aria-label="4 of 6">
             <span class="az-proc-num" aria-hidden="true">04</span>
             <span class="az-proc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 12l3-3 3 2 4-4"/></svg></span>
             <div class="az-tl-step">Step 04</div>
             <h3 class="az-proc-title">Client presentation &amp; iteration</h3>
-            <p class="az-proc-body">Presented wireframes and design direction to AstraZeneca stakeholders, walking through both user journeys in sequence. Incorporated feedback and received sign off before proceeding to high fidelity.</p>
+            <p class="az-proc-body">I walked AstraZeneca's stakeholders through both journeys in wireframes, made changes from their feedback, and got sign off before starting high fidelity.</p>
           </li>
           <li class="az-proc-card" aria-roledescription="slide" aria-label="5 of 6">
             <span class="az-proc-num" aria-hidden="true">05</span>
             <span class="az-proc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg></span>
             <div class="az-tl-step">Step 05</div>
             <h3 class="az-proc-title">High fidelity UI</h3>
-            <p class="az-proc-body">Produced all 8 screens to AstraZeneca brand guidelines covering mulberry, gold, typography, spacing, and component states, designed specifically for the Power Apps target environment.</p>
+            <p class="az-proc-body">I designed all 8 screens to AstraZeneca's brand guidelines (colour, type, spacing and component states), keeping to what Power Apps could actually render.</p>
           </li>
           <li class="az-proc-card" aria-roledescription="slide" aria-label="6 of 6">
             <span class="az-proc-num" aria-hidden="true">06</span>
             <span class="az-proc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
             <div class="az-tl-step">Step 06</div>
             <h3 class="az-proc-title">Delivery &amp; developer handoff</h3>
-            <p class="az-proc-body">Delivered final mockups with annotated component specifications, feasibility tags, and interaction notes. The client had everything needed to begin Power Apps development without a follow up design session.</p>
+            <p class="az-proc-body">I handed over the final mockups with notes on each component, the feasibility tags and interaction details, so development could start without another design session.</p>
           </li>
         </ol>
       </div>
@@ -3370,35 +3371,35 @@ img { display: block; max-width: 100%; }
   <div class="az-wrap">
     <div class="az-text-center rv">
       <p class="az-eyebrow az-eyebrow-gold" style="justify-content:center;">Impact &amp; outcomes</p>
-      <h2 class="az-sh az-sh-w">What the design achieved.</h2>
+      <h2 class="az-sh az-sh-w">Where it ended up.</h2>
     </div>
     <div class="az-out-grid">
       <div class="az-out-card az-delay-1 rv">
         <div class="az-out-inner">
           <div class="az-out-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div>
-          <div class="az-out-num az-counter" data-target="100" data-suffix="%">0</div>
-          <div class="az-out-label">Stakeholder sign off</div>
-          <div class="az-out-desc">High fidelity mockups received immediate client approval with no further revision cycles and moved directly into Power Apps development.</div>
+          <div class="az-out-num az-out-word">Signed off</div>
+          <div class="az-out-label">First high fidelity review</div>
+          <div class="az-out-desc">The client approved the high fidelity designs without another revision round, and they went straight into Power Apps development.</div>
         </div>
       </div>
       <div class="az-out-card az-delay-2 rv">
         <div class="az-out-inner">
           <div class="az-out-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.9 5.3a2 2 0 0 0 2.2 0L21 8"/><rect x="2" y="6" width="20" height="14" rx="2"/></svg></div>
-          <div class="az-out-num">Zero</div>
-          <div class="az-out-label">Manual follow up emails</div>
-          <div class="az-out-desc">Real time status visibility and transparent reviewer assignment eliminated the email back and forth that had been the primary tracking mechanism.</div>
+          <div class="az-out-num az-out-word">No chasing</div>
+          <div class="az-out-label">Status, reviewer and stage in the app</div>
+          <div class="az-out-desc">Study Leads can see where their submission is and who has it, instead of emailing the Secretariat to ask.</div>
         </div>
       </div>
       <div class="az-out-card az-delay-3 rv">
         <div class="az-out-inner">
           <div class="az-out-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg></div>
           <div class="az-out-num az-counter" data-target="47" data-suffix="+">0</div>
-          <div class="az-out-label">Active studies managed</div>
-          <div class="az-out-desc">The Secretariat manages the entire submission pipeline from one filterable dashboard with no external spreadsheets required.</div>
+          <div class="az-out-label">Active studies in one place</div>
+          <div class="az-out-desc">The Secretariat can see and filter every submission from one dashboard, without a separate spreadsheet.</div>
         </div>
       </div>
     </div>
-    <p class="az-sd-w" style="text-align:center;max-width:600px;margin:36px auto 0;font-size:14px;">Beyond the immediate deliverable, the modular architecture was designed to scale. New TA verticals, document types, or expanded reviewer pools can be added without structural redesign.</p>
+    <p class="az-sd-w" style="text-align:center;max-width:600px;margin:36px auto 0;font-size:14px;">I also kept the structure open, so new therapy areas, document types or reviewers can be added later without redesigning it.</p>
   </div>
 </div>
 
@@ -3407,23 +3408,23 @@ img { display: block; max-width: 100%; }
   <div class="az-wrap">
     <div class="az-text-center rv">
       <p class="az-eyebrow az-eyebrow-m" style="justify-content:center;">Reflections</p>
-      <h2 class="az-sh">What this project reinforced.</h2>
+      <h2 class="az-sh">What I took away from it.</h2>
     </div>
     <div class="az-learn-grid">
       <div class="az-learn az-delay-1 rv">
         <div class="az-learn-ico az-li-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h4>Platform constraints shape design quality</h4>
-        <p>Designing for Power Apps without knowing its component model produces beautiful screens that cannot be built. The feasibility review mid project saved weeks of rework and gave the development team confidence that every screen in the handoff was buildable as drawn.</p>
+        <h4>Learn the platform early</h4>
+        <p>It's easy to design nice screens that Power Apps can't build. Sitting down with the developers halfway through saved us a lot of rework, and they trusted that what I handed over could be built as drawn.</p>
       </div>
       <div class="az-learn az-delay-2 rv">
         <div class="az-learn-ico az-li-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h4>Role separation belongs at the architecture level</h4>
-        <p>A single shared interface with role switching would have saved one screen. It would also have created persistent confusion about which view the user is in. Two clearly distinct zones, entered from a common authentication point, is the correct call at this complexity level.</p>
+        <h4>Separate the roles from the start</h4>
+        <p>One shared interface with a role switch would have saved a screen, but people would keep wondering which view they were in. Two separate areas behind one sign in was simpler for everyone.</p>
       </div>
       <div class="az-learn az-delay-3 rv">
         <div class="az-learn-ico az-li-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
-        <h4>Risk Conditions Need Visual Elevation, Not Just Data Presence</h4>
-        <p>The ERT high risk flag could have been a field value in a table. Making it a persistent amber callout on both screens was the decision that turns a data point into an action trigger, which is what a governance process with real clinical stakes actually requires.</p>
+        <h4>Make risks hard to miss</h4>
+        <p>The ERT flag could easily have been one more value in a table. Showing it as an amber callout on both screens means someone actually acts on it, which matters when patient safety is involved.</p>
       </div>
     </div>
   </div>
