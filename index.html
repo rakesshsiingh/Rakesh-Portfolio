@@ -186,11 +186,11 @@ img { display: block; max-width: 100%; }
    stroke like a pen, the orange dot pops in at the end, and it rewrites on hover. */
 .brand { color: var(--ink); transition: color .35s ease; }
 .brand:hover { color: var(--orange); }
-.brand-sign { display: inline-block; font-family: "Mrs Saint Delafield", "Brush Script MT", cursive; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: 0; white-space: nowrap; color: #151515; padding: 8px 10px 4px 2px; transform: rotate(-5deg); transform-origin: left center; transition: font-size .4s ease, color .35s ease; }
+.brand-sign { display: inline-block; position: relative; top: 20px; font-family: "Mrs Saint Delafield", "Brush Script MT", cursive; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: 0; white-space: nowrap; color: #151515; padding: 8px 10px 4px 2px; transform: rotate(-5deg); transform-origin: left center; transition: font-size .4s ease, top .4s ease, color .35s ease; }
 .brand:hover .brand-sign { color: var(--orange); }
 .brand-sign.play { animation: sign-write 1.5s .15s cubic-bezier(.45, .05, .35, 1) both; }
 @keyframes sign-write { from { clip-path: inset(-40% 100% -40% -10%); } to { clip-path: inset(-40% -10% -40% -10%); } }
-.site-header.scrolled .brand-sign { font-size: 38px; margin-left: 12px; }
+.site-header.scrolled .brand-sign { font-size: 38px; margin-left: 12px; top: 0; }
 [data-theme="dark"] .brand-sign { color: var(--ink); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-sign { color: var(--ink); } }
 .site-header.over-hero .brand-sign { color: #f5f3ef; }
