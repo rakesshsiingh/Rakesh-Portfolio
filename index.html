@@ -186,15 +186,17 @@ img { display: block; max-width: 100%; }
    stroke like a pen, the orange dot pops in at the end, and it rewrites on hover. */
 .brand { color: var(--ink); transition: color .35s ease; }
 .brand:hover { color: var(--orange); }
-.brand-sig { display: block; height: 58px; width: auto; aspect-ratio: 200 / 110; overflow: visible; transition: height .4s ease, filter .35s ease; }
-.brand:hover .brand-sig { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--orange) 45%, transparent)); }
-.sig-ink path { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
-.brand-sig.play .sig-ink path { stroke-dashoffset: 1.01; animation: sig-draw var(--t) var(--d) cubic-bezier(.45, .05, .35, 1) forwards; }
-@keyframes sig-draw { to { stroke-dashoffset: 0; } }
-.sig-dot { fill: var(--orange); transform-box: fill-box; transform-origin: center; }
-.brand-sig.play .sig-dot { transform: scale(0); animation: sig-pop .5s var(--d) cubic-bezier(.3, 1.7, .5, 1) forwards; }
-@keyframes sig-pop { to { transform: scale(1); } }
-.site-header.scrolled .brand-sig { height: 42px; margin-left: 12px; }
+.brand-sign { display: inline-block; font-family: "Mrs Saint Delafield", "Brush Script MT", cursive; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: 0; white-space: nowrap; color: #151515; padding: 8px 10px 4px 2px; transform: rotate(-5deg); transform-origin: left center; transition: font-size .4s ease, color .35s ease; }
+.brand:hover .brand-sign { color: var(--orange); }
+.brand-sign.play { animation: sign-write 1.5s .15s cubic-bezier(.45, .05, .35, 1) both; }
+@keyframes sign-write { from { clip-path: inset(-40% 100% -40% -10%); } to { clip-path: inset(-40% -10% -40% -10%); } }
+.site-header.scrolled .brand-sign { font-size: 38px; margin-left: 12px; }
+[data-theme="dark"] .brand-sign { color: var(--ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-sign { color: var(--ink); } }
+.site-header.over-hero .brand-sign { color: #f5f3ef; }
+.site-header.over-hero .brand:hover .brand-sign { color: #FFB089; }
+@media (max-width: 600px) { .brand-sign { font-size: 40px; } .site-header.scrolled .brand-sign { font-size: 34px; } }
+@media (prefers-reduced-motion: reduce) { .brand-sign.play { animation: none; } }
 .site-header.over-hero .brand:hover { color: #FFB089; }
 
 /* Pill menu: one rounded rail, the current page sits in a solid pill */
@@ -211,8 +213,6 @@ img { display: block; max-width: 100%; }
   .bar-actions { gap: 14px; }
   .bar nav { margin-left: auto; }
 }
-@media (max-width: 600px) { .brand-sig { height: 48px; } .site-header.scrolled .brand-sig { height: 38px; } }
-@media (prefers-reduced-motion: reduce) { .brand-sig.play .sig-ink path, .brand-sig.play .sig-dot { animation: none; stroke-dashoffset: 0; transform: none; } }
 
 /* Skills ribbon */
 .ribbon { background: var(--night); color: var(--night-ink); overflow: hidden; border-block: 1px solid var(--night); }
@@ -2043,7 +2043,7 @@ img { display: block; max-width: 100%; }
 
 <header class="site-header" id="top">
   <div class="wrap bar">
-    <a class="brand" href="#home" aria-label="Rakesh Singh, home"><svg class="brand-sig play" viewBox="0 0 200 110" aria-hidden="true" focusable="false"><g class="sig-ink" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" style="--d:.2s;--t:.45s" d="M10 53C14 50 19 46 26 38C28 54 26 70 21 87"/><path pathLength="1" style="--d:.62s;--t:1.15s" d="M28 44C46 28 80 29 80 45C80 61 52 67 33 62C56 70 76 83 100 90C124 96 150 99 172 98C178 98 181 96 177 93"/><path pathLength="1" style="--d:1.45s;--t:.6s" d="M154 34C142 25 118 28 120 43C122 56 148 55 144 71C140 87 112 89 100 79"/></g><circle class="sig-dot" style="--d:2s" cx="190" cy="86" r="5"/></svg></a>
+    <a class="brand" href="#home" aria-label="Rakesh Singh, home"><span class="brand-sign play" aria-hidden="true">Rakesh Singh</span></a>
     <nav aria-label="Main">
       <ul class="menu" id="menu">
         <li><a href="#home" data-route="home">Home</a></li>
@@ -4613,7 +4613,7 @@ document.querySelectorAll('.at-flow').forEach(flow => {
 
 /* Signature logo: replay the pen writing on hover (at most every few seconds) and when returning Home */
 (() => {
-  const sig = document.querySelector('.brand-sig'); if (!sig) return;
+  const sig = document.querySelector('.brand-sign'); if (!sig) return;
   const brand = sig.closest('.brand');
   let last = performance.now();
   const replay = () => {
