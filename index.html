@@ -839,6 +839,20 @@ img { display: block; max-width: 100%; }
   .cs-frame img, .cs-next-card .go-line svg { transition: none; }
 }
 
+/* ---------- Contact page ---------- */
+.ct { padding-block: 72px 48px; min-height: 52vh; }
+.ct-title { font-family: var(--display); font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 28px; }
+.ct-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ct-card { display: grid; align-content: start; gap: 4px; padding: 26px 26px 28px; background: var(--card); border: 1px solid transparent; border-radius: 18px; color: var(--ink); text-decoration: none; transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.ct-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgba(21, 21, 21, .3); }
+.ct-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(241, 90, 36, .12); color: var(--orange); margin-bottom: 18px; }
+.ct-ic svg { width: 19px; height: 19px; }
+.ct-label { color: var(--ink-3); font-size: 11.5px; }
+.ct-value { font-weight: 700; font-size: 15px; margin-top: 2px; overflow-wrap: anywhere; }
+.ct-note { color: var(--ink-3); font-size: 14px; }
+@media (max-width: 900px) { .ct { padding-top: 40px; } .ct-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .ct-card { transition: none; } .ct-card:hover { transform: none; } }
+
 /* ---------- Placeholder routes ---------- */
 .page-soon { padding-block: 96px 40px; min-height: 52vh; display: grid; gap: 22px; align-content: start; justify-items: start; }
 .page-soon h1 { font-size: clamp(48px, 8vw, 104px); font-weight: 700; letter-spacing: -.06em; line-height: .95; }
@@ -2341,6 +2355,31 @@ img { display: block; max-width: 100%; }
           <div class="wk-rz-tags"><span>Workout tracking</span><span>Friends accountability</span><span>XP, ranks &amp; streaks</span></div>
           <span class="wk-go">View case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="wrap ct" data-page="contact" hidden aria-labelledby="ctTitle">
+    <h1 class="ct-title" id="ctTitle">Messy data? Tangled workflows? Let’s make them clear.</h1>
+    <div class="ct-grid">
+      <a class="ct-card" href="mailto:rakeshhsiingh@gmail.com">
+        <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span class="label ct-label">Email</span>
+        <span class="ct-value">rakeshhsiingh@gmail.com</span>
+        <span class="ct-note">I reply within a day or two</span>
+      </a>
+      <a class="ct-card" href="https://www.linkedin.com/in/rakesh-ksingh/" target="_blank" rel="noopener">
+        <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>
+        <span class="label ct-label">LinkedIn</span>
+        <span class="ct-value">Connect on LinkedIn</span>
+        <span class="ct-note">Let’s talk design and data</span>
+      </a>
+      <a class="ct-card" href="https://www.instagram.com/merakessh_siingh/" target="_blank" rel="noopener">
+        <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span>
+        <span class="label ct-label">Instagram</span>
+        <span class="ct-value">Follow on Instagram</span>
+        <span class="ct-note">Life beyond the screen</span>
       </a>
     </div>
   </section>
@@ -4200,11 +4239,11 @@ img { display: block; max-width: 100%; }
     leadership: { title: 'Leadership', text: 'Stories about leading client programmes, design systems and teams will live here. A summary is on the home page.' },
     'life-amazing': { title: 'Life Amazing', text: 'Life beyond the screen: the people, places and passions that shape how I design. Coming soon.' },
     about: { title: 'About', text: 'My journey from visual design to product and data visualisation, with the tools and principles I work by. Coming soon.' },
-    contact: { title: 'Contact', text: 'A full contact page is coming. Until then, email or LinkedIn below is the fastest way to reach me.' },
   };
   const home = document.querySelector('[data-page="home"]');
   const soon = document.querySelector('[data-page="soon"]');
   const workPage = document.querySelector('[data-page="work"]');
+  const contactPage = document.querySelector('[data-page="contact"]');
   const menu = document.getElementById('menu');
   const menuBtn = document.getElementById('menuBtn');
   const header = document.querySelector('.site-header');
@@ -4216,9 +4255,10 @@ img { display: block; max-width: 100%; }
   function route() {
     const r = (location.hash || '#home').slice(1);
     const isCase = cases.some(c => c.dataset.case === r);
-    const page = PAGES[r] || isCase || r === 'work' ? r : 'home';
+    const page = PAGES[r] || isCase || r === 'work' || r === 'contact' ? r : 'home';
     home.hidden = page !== 'home';
     workPage.hidden = page !== 'work';
+    contactPage.hidden = page !== 'contact';
     soon.hidden = !PAGES[page];
     cases.forEach(c => { c.hidden = c.dataset.case !== page; });
     if (PAGES[page]) {
