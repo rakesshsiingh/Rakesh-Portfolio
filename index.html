@@ -89,6 +89,7 @@ img { display: block; max-width: 100%; }
   background: var(--paper); transition: transform .4s cubic-bezier(.2, .7, .2, 1), background-color .3s ease;
 }
 .site-header.scrolled { background: transparent; }
+.site-header.scrolled .brand { opacity: 0; visibility: hidden; pointer-events: none; }
 .site-header.away { transform: translateY(calc(-100% - 24px)); }
 .bar {
   display: flex; align-items: center; justify-content: flex-start; gap: 16px; height: 92px;
@@ -186,7 +187,7 @@ img { display: block; max-width: 100%; }
 .site-header.over-hero .theme-btn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); color: #f5f3ef; }
 /* RS monogram: a bold hand-lettered R and S on one sweeping underline. It writes itself in stroke by
    stroke like a pen, the orange dot pops in at the end, and it rewrites on hover. */
-.brand { color: var(--ink); transition: color .35s ease; }
+.brand { color: var(--ink); transition: color .35s ease, opacity .3s ease, visibility .3s ease; }
 .brand:hover { color: var(--orange); }
 .brand-sign { display: inline-block; position: relative; top: 10px; font-family: "Mrs Saint Delafield", "Brush Script MT", cursive; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: 0; white-space: nowrap; color: #151515; padding: 8px 10px 4px 2px; transform: rotate(-5deg); transform-origin: left center; transition: font-size .4s ease, top .4s ease, color .35s ease; }
 .brand:hover .brand-sign { color: var(--orange); }
